@@ -1,0 +1,54 @@
+
+using UnityEngine;
+
+public class PlatformSpawner : MonoBehaviour
+{
+    public GameObject platformPrefab;
+    public float spawnInterval = 2f;
+    public float minHeight = 0.2f;
+    public float maxHeight = 0.8f;
+    public float spawnDistance = 2f;
+
+    private float spawnTimer;
+    private Camera cam;
+
+    void Start()
+    {
+        cam = Camera.main;
+        spawnTimer = spawnInterval;
+    }
+
+    void Update()
+    {
+        spawnTimer -= Time.deltaTime;
+
+        if (spawnTimer <= 0f)
+        {
+            SpawnPlatform();
+
+            spawnTimer = spawnInterval;
+        }
+    }
+
+    void SpawnPlatform()
+    {
+        float randomHeight = Random.Range(
+            minHeight,
+            maxHeight
+        );
+
+        float cameraDepth = -cam.transform.position.z;
+
+        Vector3 spawnPosition = cam.ViewportToWorldPoint(
+            new Vector3(1f, randomHeight, cameraDepth)
+        );
+
+        spawnPosition.x += spawnDistance;
+
+        Instantiate(
+            platformPrefab,
+            spawnPosition,
+            Quaternion.identity
+        );
+    }
+}
