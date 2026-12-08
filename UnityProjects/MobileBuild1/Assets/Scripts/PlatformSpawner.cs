@@ -7,6 +7,8 @@ public class PlatformSpawner : MonoBehaviour
     public float spawnInterval = 2f;
     public float minHeight = 0.2f;
     public float maxHeight = 0.8f;
+    public float minLength = 1f;
+    public float maxLength = 4f;
     public float spawnDistance = 2f;
 
     private float spawnTimer;
@@ -32,10 +34,7 @@ public class PlatformSpawner : MonoBehaviour
 
     void SpawnPlatform()
     {
-        float randomHeight = Random.Range(
-            minHeight,
-            maxHeight
-        );
+        float randomHeight = Random.Range(minHeight, maxHeight);
 
         float cameraDepth = -cam.transform.position.z;
 
@@ -45,10 +44,18 @@ public class PlatformSpawner : MonoBehaviour
 
         spawnPosition.x += spawnDistance;
 
-        Instantiate(
+        float randomLength = Random.Range(minLength, maxLength);
+
+        GameObject newPlatform = Instantiate(
             platformPrefab,
             spawnPosition,
             Quaternion.identity
         );
+        
+        Vector3 platformScale = newPlatform.transform.localScale;
+
+        platformScale.x = randomLength;
+
+        newPlatform.transform.localScale = platformScale;
     }
 }
