@@ -11,6 +11,10 @@ public class PlatformSpawner : MonoBehaviour
     public float maxLength = 4f;
     public float spawnDistance = 2f;
 
+    public float startingSpeed = 5f;
+    public float speedIncreaseRate = 0.1f;
+    public float maxSpeed = 12f;
+
     private float spawnTimer;
     private Camera cam;
 
