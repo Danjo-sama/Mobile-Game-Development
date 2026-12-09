@@ -509,7 +509,7 @@ MonoBehaviour:
   distanceIncrease: 70
   speedIncrease: 1.5
   increaseInterval: 5
-  gameOverScreen: {fileID: 0}
+  gameOverScreen: {fileID: 30419984}
 --- !u!4 &883847673
 Transform:
   m_ObjectHideFlags: 0
@@ -541,14 +541,14 @@ MonoBehaviour:
   spawnInterval: 2
   minHeight: 0.2
   maxHeight: 0.8
-  minLength: 1
-  maxLength: 4
+  minLength: 3
+  maxLength: 8
   spawnDistance: 2
   startingSpeed: 5
   speedIncreaseRate: 0.1
   maxSpeed: 12
   spikePrefab: {fileID: 8821310607436213029, guid: 37079246a834fe54faebc55890c3f0a1, type: 3}
-  spikeSpawnChance: 0.2
+  spikeSpawnChance: 0.25
   spikeHeightOffset: 0.5
 --- !u!1 &1046997574
 GameObject:
@@ -773,8 +773,8 @@ Transform:
   m_GameObject: {fileID: 1208048337}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.11, y: 5.41, z: 0}
-  m_LocalScale: {x: 30.26926, y: 2.670476, z: 1}
+  m_LocalPosition: {x: 46.2162, y: 5.41, z: 0}
+  m_LocalScale: {x: 122.48154, y: 2.670476, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -1311,8 +1311,8 @@ Transform:
   m_GameObject: {fileID: 1577236095}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.11, y: -5.01, z: 0}
-  m_LocalScale: {x: 30.26926, y: 2.670476, z: 1}
+  m_LocalPosition: {x: 46.2162, y: -5.01, z: 0}
+  m_LocalScale: {x: 122.48154, y: 2.670476, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
