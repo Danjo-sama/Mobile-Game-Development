@@ -1,4 +1,5 @@
 
+using System.Collections.Generic;
 using UnityEngine;
 
 public class PlatformSpawner : MonoBehaviour
@@ -16,8 +17,12 @@ public class PlatformSpawner : MonoBehaviour
     public float maxSpeed = 12f;
 
     private float spawnTimer;
+    private float elapsedTime;
+    private float currentSpeed;
     private Camera cam;
 
+    private List<PlatformManage> activePlatforms =
+        new List<PlatformManage>();
     void Start()
     {
         cam = Camera.main;
@@ -26,7 +31,22 @@ public class PlatformSpawner : MonoBehaviour
 
     void Update()
     {
+        elapsedTime += Time.deltaTime;
+
+        currentSpeed = Mathf.Min(
+            startingSpeed + elapsedTime * speedIncreaseRate,
+            maxSpeed
+        );
+
+
+        activePlatforms.RemoveAll(platform => platform == null);
+
+        foreach (PlatformManage platform in activePlatforms)
+        {
+            platform.moveSpeed = currentSpeed;
+        }
         spawnTimer -= Time.deltaTime;
+
 
         if (spawnTimer <= 0f)
         {
