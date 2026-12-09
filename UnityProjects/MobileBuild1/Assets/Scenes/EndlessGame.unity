@@ -156,7 +156,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.0067720087, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -0.000034332, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: -1564.8164, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &30419986
@@ -509,6 +509,7 @@ MonoBehaviour:
   distanceIncrease: 70
   speedIncrease: 1.5
   increaseInterval: 5
+  gameOverScreen: {fileID: 0}
 --- !u!4 &883847673
 Transform:
   m_ObjectHideFlags: 0
@@ -791,6 +792,7 @@ GameObject:
   - component: {fileID: 1234128570}
   - component: {fileID: 1234128568}
   - component: {fileID: 1234128571}
+  - component: {fileID: 1234128572}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -948,6 +950,19 @@ CircleCollider2D:
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
   m_Radius: 0.5
+--- !u!114 &1234128572
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1234128565}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c133bac1c55994c4285e4a7aefe7a538, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerDeath
+  gameOverScreen: {fileID: 30419984}
 --- !u!1 &1242399392
 GameObject:
   m_ObjectHideFlags: 0
@@ -1514,7 +1529,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 0}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 883847672}
+        m_TargetAssemblyTypeName: GameManager, Assembly-CSharp
+        m_MethodName: Restart
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!212 &1784106349
 SpriteRenderer:
   serializedVersion: 2
