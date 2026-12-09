@@ -13,3 +13,7 @@ Metal Door Image: https://www.magnific.com/free-vector/metal-door-sliding-gates-
 
 Metal Textures: Yughues Free Metal Materials - https://assetstore.unity.com/packages/2d/textures-materials/metals/yughues-free-metal-materials-12949
 
+
+
+UI Elements from: https://free-game-assets.itch.io/free-space-shooter-game-user-interface
+

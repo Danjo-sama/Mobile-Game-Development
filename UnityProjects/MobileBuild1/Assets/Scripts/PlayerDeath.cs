@@ -1,8 +1,11 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class PlayerCollision : MonoBehaviour
 {
     private bool isGameOver = false;
+    public GameObject gameOverScreen;
+
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
@@ -15,9 +18,10 @@ public class PlayerCollision : MonoBehaviour
     void GameOver()
     {
         isGameOver = true;
+        
 
         Destroy(gameObject);
 
-        GameOverManager.Instance.ShowGameOver();
+        GameManager.instance.GameOver();
     }
 }
