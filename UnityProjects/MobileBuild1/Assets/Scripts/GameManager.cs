@@ -19,6 +19,7 @@ public class GameManager : MonoBehaviour
     void Update()
     {
         distanceTravelled += distanceIncrease * Time.deltaTime;
+        timeSinceLastIncrease += Time.deltaTime;
 
         if (timeSinceLastIncrease >= increaseInterval)
         {
