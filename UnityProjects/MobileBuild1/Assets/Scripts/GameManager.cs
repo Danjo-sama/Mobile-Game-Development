@@ -1,7 +1,9 @@
 using UnityEngine;
 using TMPro;
+using UnityEngine.SceneManagement;
 public class GameManager : MonoBehaviour
 {
+    public static GameManager instance;
 
     public TMP_Text distanceText;
     public float distanceIncrease = 1f;
@@ -10,12 +12,21 @@ public class GameManager : MonoBehaviour
 
     private float distanceTravelled = 0f;
     private float timeSinceLastIncrease = 0f;
-    void Start()
+
+    public GameObject gameOverScreen;
+    private void Awake()
     {
-        
+        if (instance == null)
+        {
+            instance = this;
+        }
+        else
+        {
+            Destroy(gameObject);
+            return;
+        }
     }
 
-    // Update is called once per frame
     void Update()
     {
         distanceTravelled += distanceIncrease * Time.deltaTime;
@@ -28,5 +39,17 @@ public class GameManager : MonoBehaviour
         }
 
         distanceText.text = $"Distance: {Mathf.FloorToInt(distanceTravelled)}m";
+    }
+
+    public void GameOver()
+    {
+        gameOverScreen.SetActive(true);
+        Time.timeScale = 0f;
+    }
+
+    public void Restart()
+    {
+        SceneManager.LoadScene("EndlessGame");
+        Time.timeScale = 1f;
     }
 }
