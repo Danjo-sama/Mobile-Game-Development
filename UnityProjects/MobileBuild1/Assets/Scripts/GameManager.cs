@@ -11,6 +11,10 @@ public class GameManager : MonoBehaviour
     public float increaseInterval = 5f;
 
     private float distanceTravelled = 0f;
+    public float scoreSet
+    {
+        get { return distanceTravelled; }
+    }
     private float timeSinceLastIncrease = 0f;
 
     public GameObject gameOverScreen;
@@ -43,6 +47,8 @@ public class GameManager : MonoBehaviour
 
     public void GameOver()
     {
+        int finalScore = Mathf.FloorToInt(scoreSet);
+        HighScoreManager.Instance.SaveHighScore(finalScore);
         gameOverScreen.SetActive(true);
         Time.timeScale = 0f;
     }
