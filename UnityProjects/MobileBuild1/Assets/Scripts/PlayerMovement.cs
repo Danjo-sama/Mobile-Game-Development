@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.EventSystems;
 
 public class PlayerMovement : MonoBehaviour
 {
@@ -50,12 +51,30 @@ public class PlayerMovement : MonoBehaviour
         if (tapAction != null)
         {
             tapAction.action.performed -= OnTap;
-            tapAction.action.Disable();
         }
     }
 
     void OnTap(InputAction.CallbackContext context)
     {
+        if (context.control.device is UnityEngine.InputSystem.Touchscreen)
+        {
+            int touchId = UnityEngine.InputSystem
+                .Touchscreen.current.primaryTouch.touchId.ReadValue();
+
+            if (EventSystem.current != null &&
+                EventSystem.current.IsPointerOverGameObject(touchId))
+            {
+                return;
+            }
+        }
+        else
+        {
+            if (EventSystem.current != null &&
+                EventSystem.current.IsPointerOverGameObject())
+            {
+                return;
+            }
+        }
         if (onPlatform)
         {
             isAtTop = !isAtTop;
