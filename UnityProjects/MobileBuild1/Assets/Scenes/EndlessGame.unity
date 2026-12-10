@@ -800,7 +800,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ef1036ae6efa53a4cbdcb2c9b758f47d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlatformSpawner
-  platformPrefab: {fileID: 4955325440858139506, guid: af9e8ff65dbe4a74fbbf4a8d101fcf79, type: 3}
+  platformPrefab: {fileID: 714452061256163721, guid: 618f053441c2343499feabc98650bfaa, type: 3}
   spawnInterval: 2
   minHeight: 0.2
   maxHeight: 0.8
@@ -813,6 +813,11 @@ MonoBehaviour:
   spikePrefab: {fileID: 8821310607436213029, guid: 37079246a834fe54faebc55890c3f0a1, type: 3}
   spikeSpawnChance: 0.25
   spikeHeightOffset: 0.5
+  spikeEdgePadding: 0.5
+  spikeSpacing: 0.8
+  minSpikes: 1
+  maxSpikes: 3
+  spikeScale: {x: 1, y: 1, z: 1}
 --- !u!114 &883847675
 MonoBehaviour:
   m_ObjectHideFlags: 0
