@@ -49,7 +49,7 @@ public class GameManager : MonoBehaviour
 
     public void Restart()
     {
-        SceneManager.LoadScene("EndlessGame");
         Time.timeScale = 1f;
+        SceneManager.LoadScene("EndlessGame");
     }
 }
