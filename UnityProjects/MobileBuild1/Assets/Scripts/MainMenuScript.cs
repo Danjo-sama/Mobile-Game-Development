@@ -16,7 +16,7 @@ public class MainMenuScript : MonoBehaviour
     {
         if (HighScoreManager.Instance != null)
         {
-            highScoreText.text = "HighScore: " + HighScoreManager.Instance.highScore.ToString();
+            highScoreText.text = "HighScore: " + HighScoreManager.Instance.highScore.ToString() + "m";
         }
 
     }

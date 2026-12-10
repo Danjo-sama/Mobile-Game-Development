@@ -11,10 +11,8 @@ public class PauseManager : MonoBehaviour
     public void PauseGame()
     {
         if (isPaused)
-        
             return;
 
-        
         pausePanel.SetActive(true);
 
         Time.timeScale = 0f;
@@ -38,7 +36,6 @@ public class PauseManager : MonoBehaviour
     public void MainMenu()
     {
         Time.timeScale = 1f;
-
         SceneManager.LoadScene("MainMenu");
     }
 
@@ -57,5 +54,4 @@ public class PauseManager : MonoBehaviour
             PauseGame();
         }
     }
-    
 }
