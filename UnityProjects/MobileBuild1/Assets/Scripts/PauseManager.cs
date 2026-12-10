@@ -10,6 +10,11 @@ public class PauseManager : MonoBehaviour
 
     public void PauseGame()
     {
+        if (isPaused)
+        
+            return;
+
+        
         pausePanel.SetActive(true);
 
         Time.timeScale = 0f;
@@ -36,4 +41,21 @@ public class PauseManager : MonoBehaviour
 
         SceneManager.LoadScene("MainMenu");
     }
+
+    private void OnApplicationFocus(bool hasFocus)
+    {
+        if (!hasFocus)
+        {
+            PauseGame();
+        }
+    }
+
+    private void OnApplicationPause(bool isPaused)
+    {
+        if (isPaused)
+        {
+            PauseGame();
+        }
+    }
+    
 }
