@@ -48,3 +48,5 @@ Testing Table:
 
 | Galaxy ZFlip 4/Android 16 | ScoreSaveTest        | High score will be updated on the main menu each time a new high score is set | As expected - look into adding a notif for new high scores in future          |
 
+| Galaxy ZFlip 4/Android 16 | Pause on Suspend     | Game will pause when the app is suspended on a real device                    | As expected                                                                   |
+
